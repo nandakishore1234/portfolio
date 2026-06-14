@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+html,
+body {
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100vh;
+  background: #fafafa;
+}
+
+html.custom-cursor-active,
+html.custom-cursor-active *,
+html.custom-cursor-active *::before,
+html.custom-cursor-active *::after {
+  cursor: none !important;
+}
+
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 99999;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  will-change: transform;
+}
+
+.custom-cursor-visible {
+  opacity: 1;
+}
+
+.custom-cursor-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 9999px;
+  background: #000;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.custom-cursor-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 9999px;
+  border: 1px solid rgba(0, 0, 0, 0.35);
+  transform: translate(-50%, -50%);
+}
+
+.custom-cursor-ring-inner {
+  width: 22px;
+  height: 22px;
+  animation: cursor-ring-pulse 1.8s ease-out infinite;
+}
+
+.custom-cursor-ring-outer {
+  width: 22px;
+  height: 22px;
+  animation: cursor-ring-pulse 1.8s ease-out infinite 0.9s;
+}
+
+.custom-cursor-hover .custom-cursor-dot {
+  background: #fff;
+  transform: scale(1.15);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
+}
+
+.custom-cursor-hover .custom-cursor-ring {
+  border-color: rgba(255, 255, 255, 0.85);
+}
+
+.custom-cursor-hover .custom-cursor-ring-inner,
+.custom-cursor-hover .custom-cursor-ring-outer {
+  animation-name: cursor-ring-pulse-hover;
+}
+
+@keyframes cursor-ring-pulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0.85);
+    opacity: 0.9;
+  }
+
+  70% {
+    opacity: 0.25;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(2.2);
+    opacity: 0;
+  }
+}
+
+@keyframes cursor-ring-pulse-hover {
+  0% {
+    transform: translate(-50%, -50%) scale(0.9);
+    opacity: 1;
+  }
+
+  70% {
+    opacity: 0.35;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(2.5);
+    opacity: 0;
+  }
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}

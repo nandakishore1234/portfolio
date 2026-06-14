@@ -1,0 +1,25 @@
+# Python virtual environment - NEVER push
+rag-chatbot/venv/
+**/__pycache__/
+*.pyc
+
+# Secrets - NEVER push
+**/.env
+**/.env.local
+
+# Qdrant local data
+rag-chatbot/qdrant_storage/
+
+# Uploaded personal files
+rag-chatbot/data/uploads/*
+!rag-chatbot/data/uploads/.gitkeep
+
+# Node
+portfolio/node_modules/
+portfolio/dist/
+
+# Logs & OS
+*.log
+.DS_Store
+.vscode/
+.idea/

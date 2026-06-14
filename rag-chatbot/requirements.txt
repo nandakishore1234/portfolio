@@ -1,0 +1,17 @@
+fastapi
+uvicorn
+qdrant-client
+sentence-transformers
+ollama
+pypdf
+python-docx
+python-dotenv
+
+psycopg2-binary
+sqlalchemy
+
+
+python-jose[cryptography]
+passlib[bcrypt]
+python-multipart
+bcrypt==4.0.1
